@@ -2,35 +2,39 @@
 set -euo pipefail
 
 if ! command -v antigravity >/dev/null 2>&1; then
-  echo "Erro: comando 'antigravity' não encontrado no PATH."
-  echo "Instale o Antigravity e confirme que o comando 'antigravity' está disponível no terminal."
+  echo "Error: 'antigravity' command not found in PATH."
+  echo "Install Antigravity and make sure the 'antigravity' command is available in your terminal."
   exit 1
 fi
 
 extensions=(
+  "astral-sh.ty"
   "astro-build.astro-vscode"
+  "bruno-api-client.bruno"
   "charliermarsh.ruff"
-  "codeium.windsurfpyright"
   "csharpier.csharpier-vscode"
+  "dart-code.dart-code"
+  "dart-code.flutter"
   "dbaeumer.vscode-eslint"
   "denoland.vscode-deno"
   "eamodio.gitlens"
   "esbenp.prettier-vscode"
+  "formulahendry.code-runner"
   "fwcd.kotlin"
   "golang.go"
+  "llvm-vs-code-extensions.vscode-clangd"
   "midudev.better-svg"
   "ms-python.debugpy"
-  "ms-python.python"
-  "ms-python.vscode-python-envs"
   "naumovs.color-highlight"
   "pkief.material-icon-theme"
   "rocketseat.theme-omni"
+  "tyriar.lorem-ipsum"
   "usernamehw.errorlens"
 )
 
 for extension in "${extensions[@]}"; do
-  echo "Instalando ${extension}..."
+  echo "Installing ${extension}..."
   antigravity --install-extension "${extension}"
 done
 
-echo "Extensões do Antigravity instaladas com sucesso."
+echo "Antigravity extensions installed successfully."
